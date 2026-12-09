@@ -4,6 +4,9 @@ GET http://localhost:8080
 ###
 GET http://localhost:8080/tag
 
+###
+GET http://localhost:8080/tag/2
+
 ### Send POST request with json body
 POST http://localhost:8080/tag
 Content-Type: application/json
@@ -13,3 +16,16 @@ Content-Type: application/json
   "color": "green",
   "is_common": false
 }
+
+###
+PUT http://localhost:8080/tag/17
+Content-Type: application/json
+
+{
+  "name": "spring boot update",
+  "color": "blue",
+  "is_common": true
+}
+
+###
+DELETE http://localhost:8080/tag/13
