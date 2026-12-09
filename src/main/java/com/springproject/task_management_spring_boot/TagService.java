@@ -17,4 +17,10 @@ public class TagService {
         return tagRepository.findAll();
     }
 
+    public Tag insertTag(Tag tag){
+        tag.setTag_id(tagRepository.nextTagId());
+        return tagRepository.save(tag);
+    }
+
 }
+

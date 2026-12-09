@@ -1,0 +1,15 @@
+### GET request to example server
+GET http://localhost:8080
+
+###
+GET http://localhost:8080/tag
+
+### Send POST request with json body
+POST http://localhost:8080/tag
+Content-Type: application/json
+
+{
+  "name": "spring boot",
+  "color": "green",
+  "is_common": false
+}
