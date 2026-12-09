@@ -9,21 +9,14 @@ import java.util.List;
 @RestController
 @RequestMapping("tag")
 public class TagController {
+    private final TagService tagService;
+
+    public TagController(TagService tagService) {
+        this.tagService = tagService;
+    }
+
     @GetMapping
     public List<Tag> getTags(){
-        return List.of(
-                new Tag(
-                        "1",
-                        "frontend",
-                        "red",
-                        true
-                ),
-                new Tag(
-                        "2",
-                        "backend",
-                        "blue",
-                        true
-                )
-        );
+        return tagService.getAllTags();
     }
 }
