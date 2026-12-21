@@ -9,27 +9,27 @@ import java.util.Objects;
 public class Tag {
 
     @Id
-    private String tag_id;
+    private String tagId;
     private String name;
     private String color;
-    private boolean is_common;
+    private boolean isCommon;
 
     public Tag() {
     }
 
-    public Tag(String tag_id, String name, String color, boolean is_common) {
-        this.tag_id = tag_id;
+    public Tag(String tagId, String name, String color, boolean isCommon) {
+        this.tagId = tagId;
         this.name = name;
         this.color = color;
-        this.is_common = is_common;
+        this.isCommon = isCommon;
     }
 
-    public String getTag_id() {
-        return tag_id;
+    public String getTagId() {
+        return tagId;
     }
 
-    public void setTag_id(String tag_id) {
-        this.tag_id = tag_id;
+    public void setTagId(String tagId) {
+        this.tagId = tagId;
     }
 
     public String getName() {
@@ -48,12 +48,12 @@ public class Tag {
         this.color = color;
     }
 
-    public boolean isIs_common() {
-        return is_common;
+    public boolean isCommon() {
+        return isCommon;
     }
 
-    public void setIs_common(boolean is_common) {
-        this.is_common = is_common;
+    public void setIsCommon(boolean isCommon) {
+        this.isCommon = isCommon;
     }
 
     @Override
@@ -61,11 +61,11 @@ public class Tag {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Tag tag = (Tag) o;
-        return is_common == tag.is_common && Objects.equals(tag_id, tag.tag_id) && Objects.equals(name, tag.name) && Objects.equals(color, tag.color);
+        return isCommon == tag.isCommon && Objects.equals(tagId, tag.tagId) && Objects.equals(name, tag.name) && Objects.equals(color, tag.color);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(tag_id, name, color, is_common);
+        return Objects.hash(tagId, name, color, isCommon);
     }
 }

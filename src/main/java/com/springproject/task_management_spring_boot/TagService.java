@@ -32,7 +32,7 @@ public class TagService {
         Tag tag = findTag(id);
         tag.setName(request.name());
         tag.setColor(request.color());
-        tag.setIs_common(request.isCommon());
+        tag.setIsCommon(request.isCommon());
         return TagResponse.from(tagRepository.save(tag));
     }
 
