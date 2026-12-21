@@ -1,5 +1,6 @@
 package com.springproject.task_management_spring_boot;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,12 +34,13 @@ public class TagController {
     }
 
     @PostMapping
-    public void addNewTag(@RequestBody TagRequest request){
-        tagService.insertTag(request);
+    @ResponseStatus(HttpStatus.CREATED)
+    public TagResponse addNewTag(@Valid @RequestBody TagRequest request){
+        return tagService.insertTag(request);
     }
 
     @PutMapping("{id}")
-    public TagResponse updateTag(@PathVariable String id, @RequestBody TagRequest request){
+    public TagResponse updateTag(@PathVariable String id, @Valid @RequestBody TagRequest request){
         return tagService.updateTag(id, request);
     }
 
