@@ -4,7 +4,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class TagService {
@@ -21,6 +26,17 @@ public class TagService {
 
     public TagResponse getTagById(String id){
         return TagResponse.from(findTag(id));
+    }
+
+    public Set<Tag> getTagsByIds(Collection<String> ids){
+        Set<String> uniqueIds = new LinkedHashSet<>(ids);
+        List<Tag> tags = tagRepository.findAllById(uniqueIds);
+        if (tags.size() != uniqueIds.size()) {
+            Set<String> foundIds = tags.stream().map(Tag::getTagId).collect(Collectors.toSet());
+            List<String> missingIds = uniqueIds.stream().filter(id -> !foundIds.contains(id)).toList();
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Tags not found: " + missingIds);
+        }
+        return new HashSet<>(tags);
     }
 
     public TagResponse insertTag(TagRequest request){

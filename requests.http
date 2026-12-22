@@ -34,34 +34,34 @@ DELETE http://localhost:8080/tag/18
 GET http://localhost:8080/task
 
 ###
-GET http://localhost:8080/task/3
+GET http://localhost:8080/task/12
 
 ###
 POST http://localhost:8080/task
 Content-Type: application/json
 
 {
-  "taskNo": "SPRING-000",
+  "taskNo": "SPRING-007",
   "title": "First task",
   "description": "desc",
   "note": "note",
-  "priority": 2,
+  "priority": 1,
   "assignee": "alice",
   "collaborator": ["bob", "carol"],
   "dueDate": "2026-12-31T00:00:00Z",
-  "editor": "alice"
+  "editor": "alice",
+  "tagIds": ["1","2","5"]
 }
 
 ###
-PUT http://localhost:8080/task/9
+PUT http://localhost:8080/task/10
 Content-Type: application/json
 
 {
   "taskNo": "SPRING-Update",
   "title": "First task updated",
-  "status": 2,
-  "collaborator": ["bob"],
-  "editor": "bob"
+  "editor": "bob",
+  "tagIds": ["1",]
 }
 
 ###

@@ -61,11 +61,11 @@ public class Tag {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Tag tag = (Tag) o;
-        return isCommon == tag.isCommon && Objects.equals(tagId, tag.tagId) && Objects.equals(name, tag.name) && Objects.equals(color, tag.color);
+        return Objects.equals(tagId, tag.tagId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(tagId, name, color, isCommon);
+        return Objects.hash(tagId);
     }
 }

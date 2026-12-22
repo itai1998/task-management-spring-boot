@@ -1,6 +1,9 @@
 package com.springproject.task_management_spring_boot.task;
 
+import com.springproject.task_management_spring_boot.tag.TagResponse;
+
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 
 public record TaskResponse(
@@ -17,13 +20,18 @@ public record TaskResponse(
         String lastEditor,
         Instant dueDate,
         Instant createdAt,
-        Instant updatedAt
+        Instant updatedAt,
+        List<TagResponse> tags
 ) {
     public static TaskResponse from(Task task) {
+        List<TagResponse> tags = task.getTags().stream()
+                .map(TagResponse::from)
+                .sorted(Comparator.comparing(TagResponse::name))
+                .toList();
         return new TaskResponse(
                 task.getTaskId(), task.getTaskNo(), task.getTitle(), task.getDescription(), task.getNote(),
                 task.getStatus(), task.getPriority(), task.getAssignee(), task.getCollaborator(),
                 task.getCreator(), task.getLastEditor(), task.getDueDate(),
-                task.getCreatedAt(), task.getUpdatedAt());
+                task.getCreatedAt(), task.getUpdatedAt(), tags);
     }
 }
