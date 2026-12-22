@@ -1,4 +1,4 @@
-package com.springproject.task_management_spring_boot;
+package com.springproject.task_management_spring_boot.tag;
 
 public record TagResponse(
         String tagId,

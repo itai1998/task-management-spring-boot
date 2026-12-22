@@ -1,4 +1,4 @@
-package com.springproject.task_management_spring_boot;
+package com.springproject.task_management_spring_boot.common.exception;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
