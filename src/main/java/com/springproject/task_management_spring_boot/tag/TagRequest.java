@@ -1,4 +1,4 @@
-package com.springproject.task_management_spring_boot;
+package com.springproject.task_management_spring_boot.tag;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

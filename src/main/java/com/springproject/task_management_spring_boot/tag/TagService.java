@@ -1,4 +1,4 @@
-package com.springproject.task_management_spring_boot;
+package com.springproject.task_management_spring_boot.tag;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
