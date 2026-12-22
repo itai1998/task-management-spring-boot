@@ -61,7 +61,7 @@ Content-Type: application/json
   "taskNo": "SPRING-Update",
   "title": "First task updated",
   "editor": "bob",
-  "tagIds": ["1",]
+  "tagIds": ["1"]
 }
 
 ###
